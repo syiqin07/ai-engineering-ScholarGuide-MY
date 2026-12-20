@@ -1,0 +1,1 @@
+candidate_id,model_id,model_revision,item_id,status,output,score,latency_seconds,input_tokens,output_tokens,estimated_cost,failure_type,notes
