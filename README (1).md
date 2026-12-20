@@ -91,3 +91,29 @@ Missing programme information must not be interpreted as student ineligibility. 
 ## About
 
 A focused AI assistant that helps students find and understand scholarship, sponsorship and education loan information from official sources.
+
+# ScholarGuide-MY Topic 5 starter pack
+
+## Included
+- `evaluation/week5_private_eval.json`: 10-item task-specific evaluation specification (ground truth is separate from model inputs).
+- `evaluation/week5_candidate_config.json`: proposed local candidate IDs and common generation settings.
+- `evaluation/week5_evaluation_results.csv`: empty results template; not measured results.
+- `scripts/run_week5_local.py`: local Transformers runner for one candidate per execution.
+- `docs/week5_model_selection_decision_record.md`: MSDR draft aligned to Topic 2–4 evidence.
+
+## Before running
+1. Copy these files into the existing `ai-engineering-ScholarGuide-MY` repository, preserving the paths.
+2. Confirm the Topic 4 GO WITH CONDITIONS permission boundary. If reuse rights remain unresolved, use only approved practice excerpts.
+3. Pin each candidate's exact Hugging Face commit SHA in `week5_candidate_config.json`; record the date checked and the machine/runtime.
+4. Install dependencies: `pip install -U transformers torch accelerate`.
+5. Run candidates A and B separately:
+   `python scripts/run_week5_local.py --candidate A`
+   `python scripts/run_week5_local.py --candidate B`
+6. Manually score outputs using the `scoring_note` in each JSON record. Keep outputs/errors and do not omit failed calls.
+7. Update the MSDR with actual counts, scores, median/P95 latency, device, cost/TCO assumptions and failure analysis.
+
+## Important
+- The results CSV starts empty by design. Do not invent scores or timings.
+- The 10-item set is selection evidence, not proof of generalisation.
+- Topic 5 tests the generation component with static evidence. Topic 3 has not yet built embeddings/vector retrieval, so this is not a full RAG evaluation.
+- Candidate C is optional and must not be run until its gated access and licence terms have been reviewed.
